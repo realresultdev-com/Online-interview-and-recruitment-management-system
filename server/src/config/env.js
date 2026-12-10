@@ -4,12 +4,27 @@ const dotenv = require('dotenv');
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const port = parseInt(process.env.PORT, 10) || 5000;
+const rootDir = path.resolve(__dirname, '../../..');
+const defaultSqlitePath = path.join(rootDir, 'database', 'oirms.sqlite');
+
+const rawDbStorage = process.env.DB_STORAGE;
+const dbStorage = rawDbStorage
+  ? path.isAbsolute(rawDbStorage)
+    ? rawDbStorage
+    : path.resolve(rootDir, rawDbStorage)
+  : defaultSqlitePath;
+
 const env = {
+  rootDir,
   nodeEnv: process.env.NODE_ENV || 'development',
-  port: parseInt(process.env.PORT, 10) || 5000,
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  serverUrl: process.env.SERVER_URL || 'http://localhost:5000',
+  port,
+  clientUrl: process.env.CLIENT_URL || `http://localhost:${port}`,
+  serverUrl: process.env.SERVER_URL || `http://localhost:${port}`,
+  serveClient: process.env.SERVE_CLIENT !== 'false',
   db: {
+    dialect: (process.env.DB_DIALECT || 'sqlite').toLowerCase(),
+    storage: dbStorage,
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT, 10) || 3306,
     name: process.env.DB_NAME || 'oirms_db',

@@ -43,7 +43,7 @@ async function authenticateSocket(socket, next) {
 function initSockets(httpServer) {
   const io = new Server(httpServer, {
     cors: {
-      origin: env.clientUrl,
+      origin: (origin, cb) => cb(null, true),
       methods: ['GET', 'POST'],
       credentials: true,
     },

@@ -3,18 +3,25 @@ node_modules/
 server/node_modules/
 client/node_modules/
 
-# Environment
+# Environment & Local Setup Markers
 .env
 server/.env
 client/.env
 .env.local
+.oirms_initialized
 
-# Builds
+# Databases
+database/*.sqlite
+database/*.sqlite-*
+
+# Builds & Packages
 client/dist/
+dist/
 server/coverage/
 client/coverage/
 
 # Logs
+logs/
 server/logs/
 *.log
 npm-debug.log*

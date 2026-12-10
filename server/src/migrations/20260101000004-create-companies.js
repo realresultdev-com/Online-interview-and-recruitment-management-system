@@ -25,18 +25,22 @@ module.exports = {
       updated_at: { type: Sequelize.DATE, allowNull: false, defaultValue: Sequelize.literal('CURRENT_TIMESTAMP') },
     });
 
-    await queryInterface.addConstraint('users', {
-      fields: ['company_id'],
-      type: 'foreign key',
-      name: 'fk_users_company_id',
-      references: { table: 'companies', field: 'id' },
-      onDelete: 'SET NULL',
-      onUpdate: 'CASCADE',
-    });
+    if (queryInterface.sequelize.getDialect() !== 'sqlite') {
+      await queryInterface.addConstraint('users', {
+        fields: ['company_id'],
+        type: 'foreign key',
+        name: 'fk_users_company_id',
+        references: { table: 'companies', field: 'id' },
+        onDelete: 'SET NULL',
+        onUpdate: 'CASCADE',
+      });
+    }
   },
 
   async down(queryInterface) {
-    await queryInterface.removeConstraint('users', 'fk_users_company_id');
+    if (queryInterface.sequelize.getDialect() !== 'sqlite') {
+      await queryInterface.removeConstraint('users', 'fk_users_company_id');
+    }
     await queryInterface.dropTable('companies');
   },
 };
