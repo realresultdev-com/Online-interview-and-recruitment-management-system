@@ -47,32 +47,26 @@ export default function CandidateDashboard() {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="card p-5 flex items-center gap-4">
-                <div className="rounded-lg bg-blue-50 dark:bg-blue-950/50 p-3 text-blue-600">
-                  <FileText className="h-6 w-6" />
-                </div>
+              <div className="card p-5 flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500">Active Applications</p>
-                  <p className="text-2xl font-bold">{applications.length}</p>
+                  <p className="text-xs font-medium text-[#6B7280]">Active Applications</p>
+                  <p className="mt-1 text-2xl font-bold text-[#1F1F1F]">{applications.length}</p>
                 </div>
+                <FileText className="h-5 w-5 text-[#0056D2]" />
               </div>
-              <div className="card p-5 flex items-center gap-4">
-                <div className="rounded-lg bg-purple-50 dark:bg-purple-950/50 p-3 text-purple-600">
-                  <Calendar className="h-6 w-6" />
-                </div>
+              <div className="card p-5 flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500">Scheduled Interviews</p>
-                  <p className="text-2xl font-bold">{interviews.length}</p>
+                  <p className="text-xs font-medium text-[#6B7280]">Scheduled Interviews</p>
+                  <p className="mt-1 text-2xl font-bold text-[#1F1F1F]">{interviews.length}</p>
                 </div>
+                <Calendar className="h-5 w-5 text-[#0056D2]" />
               </div>
-              <div className="card p-5 flex items-center gap-4">
-                <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/50 p-3 text-emerald-600">
-                  <Award className="h-6 w-6" />
-                </div>
+              <div className="card p-5 flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-slate-500">Job Offers</p>
-                  <p className="text-2xl font-bold">{offers.length}</p>
+                  <p className="text-xs font-medium text-[#6B7280]">Job Offers</p>
+                  <p className="mt-1 text-2xl font-bold text-[#1F1F1F]">{offers.length}</p>
                 </div>
+                <Award className="h-5 w-5 text-[#0056D2]" />
               </div>
             </div>
 

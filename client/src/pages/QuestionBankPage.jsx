@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import Input from '../components/common/Input';
 import Modal from '../components/common/Modal';
@@ -98,34 +97,67 @@ export default function QuestionBankPage() {
           </select>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {questions.map((q) => (
-            <div key={q.id} className="card p-5 space-y-2">
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="font-semibold">{q.title}</h2>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await testService.deleteQuestion(q.id);
-                    loadQuestions();
-                  }}
-                  className="text-slate-400 hover:text-red-600"
-                  aria-label="Delete question"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                <Badge variant="blue">{q.category}</Badge>
-                <Badge variant={q.difficulty === 'hard' ? 'red' : q.difficulty === 'medium' ? 'amber' : 'green'}>
-                  {q.difficulty}
-                </Badge>
-                {q.skill_tag && <Badge variant="slate">{q.skill_tag}</Badge>}
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400">{q.description}</p>
-            </div>
-          ))}
-        </div>
+        {questions.length === 0 ? (
+          <div className="card p-8 text-center text-sm text-[#6B7280]">
+            No questions match this filter yet.
+          </div>
+        ) : (
+          <div className="card overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
+                <tr>
+                  <th className="px-4 py-3">Question</th>
+                  <th className="px-4 py-3">Category</th>
+                  <th className="px-4 py-3">Difficulty</th>
+                  <th className="px-4 py-3">Skill</th>
+                  <th className="px-4 py-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB]">
+                {questions.map((q) => (
+                  <tr key={q.id} className="hover:bg-[#F9FAFB]">
+                    <td className="px-4 py-3.5 max-w-md">
+                      <p className="font-semibold text-[#1F1F1F]">{q.title}</p>
+                      <p className="mt-0.5 text-xs text-[#6B7280] line-clamp-2">{q.description}</p>
+                    </td>
+                    <td className="px-4 py-3.5 text-xs font-medium capitalize text-[#374151]">
+                      {q.category.replace('_', ' ')}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs font-medium capitalize">
+                      <span
+                        className={
+                          q.difficulty === 'hard'
+                            ? 'text-[#B91C1C]'
+                            : q.difficulty === 'medium'
+                            ? 'text-[#B45309]'
+                            : 'text-[#15803D]'
+                        }
+                      >
+                        {q.difficulty}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3.5 text-xs text-[#4B5563]">
+                      {q.skill_tag || '—'}
+                    </td>
+                    <td className="px-4 py-3.5 text-right">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await testService.deleteQuestion(q.id);
+                          loadQuestions();
+                        }}
+                        className="text-slate-400 hover:text-red-600 p-1"
+                        aria-label="Delete question"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title="Create Question" maxWidth="max-w-xl">

@@ -56,30 +56,26 @@ export default function LandingPage() {
         {/* Two-card Coursera-style Hero Banner */}
         <section className="grid gap-5 lg:grid-cols-12">
           {/* Primary Blue Career Card */}
-          <div className="lg:col-span-7 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0056D2] via-[#1B6FE5] to-[#4A90F2] p-8 sm:p-10 text-white flex flex-col justify-between min-h-[260px]">
-            {/* Decorative geometric curve accent */}
-            <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#F3B4E8]/35 blur-sm" />
-            <div className="pointer-events-none absolute right-8 bottom-0 h-40 w-40 rounded-tl-full bg-white/15" />
-
-            <div className="relative z-10 max-w-md space-y-3">
+          <div className="lg:col-span-7 rounded-xl bg-[#0056D2] p-8 sm:p-10 text-white flex flex-col justify-between min-h-[250px]">
+            <div className="max-w-lg space-y-3">
               <h1 className="text-3xl sm:text-4xl font-bold leading-tight tracking-tight">
                 Start, switch, or advance your career
               </h1>
-              <p className="text-sm sm:text-base text-blue-50">
-                Apply to top companies, showcase your code in live WebRTC interviews, and track every hiring stage.
+              <p className="text-sm sm:text-base text-blue-100">
+                Apply to top companies, showcase your code in live video interviews, and track every hiring stage.
               </p>
             </div>
 
-            <div className="relative z-10 mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 to={user ? dashboardPath : '/register'}
-                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#0056D2] hover:bg-blue-50 transition shadow-sm"
+                className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#0056D2] hover:bg-slate-50 transition"
               >
                 {user ? 'Go to Dashboard' : 'Join for Free'} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/jobs"
-                className="inline-flex items-center gap-2 rounded-md border border-white/50 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition"
+                className="inline-flex items-center gap-2 rounded-md border border-white/60 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition"
               >
                 Explore Jobs
               </Link>
@@ -87,7 +83,7 @@ export default function LandingPage() {
           </div>
 
           {/* Secondary Soft Ice-White Hiring Teams Card */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#F2F6FC] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+          <div className="lg:col-span-5 rounded-xl bg-[#F5F7FA] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between min-h-[250px]">
             <div className="grid sm:grid-cols-12 gap-4 items-center h-full">
               <div className="sm:col-span-7 space-y-3">
                 <h2 className="text-2xl font-bold leading-snug text-[#1F1F1F]">
@@ -162,9 +158,8 @@ export default function LandingPage() {
                   to={`/jobs/${job.id}`}
                   className="card p-4 flex items-center gap-4 hover:border-[#0056D2] transition"
                 >
-                  <div className="flex h-20 w-24 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-[#0056D2] to-[#3B82F6] text-white p-2 text-center">
-                    <Briefcase className="h-6 w-6 mb-1" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider">{job.job_type}</span>
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F5F7FA] text-[#0056D2]">
+                    <Briefcase className="h-6 w-6" />
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="text-xs font-semibold text-[#0056D2] flex items-center gap-1">
@@ -262,9 +257,7 @@ export default function LandingPage() {
             const Icon = feat.icon;
             return (
               <div key={feat.title} className="card p-5 space-y-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0F6FF] text-[#0056D2]">
-                  <Icon className="h-5 w-5" />
-                </div>
+                <Icon className="h-5 w-5 text-[#0056D2]" />
                 <h3 className="font-bold text-base text-[#1F1F1F]">{feat.title}</h3>
                 <p className="text-sm text-[#4B5563]">{feat.desc}</p>
               </div>

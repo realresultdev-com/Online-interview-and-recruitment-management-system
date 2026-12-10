@@ -132,7 +132,7 @@ export default function Navbar({ onMenuToggle }) {
                 >
                   <User className="h-4 w-4 text-[#0056D2]" />
                   <span>{user.first_name}</span>
-                  <span className="rounded-full bg-[#F0F6FF] px-2 py-0.5 text-[11px] font-semibold uppercase text-[#0056D2]">
+                  <span className="rounded border border-[#E5E7EB] bg-[#F9FAFB] px-1.5 py-0.5 text-[11px] font-medium uppercase text-[#4B5563]">
                     {user.role}
                   </span>
                 </Link>
