@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Briefcase, Building2, MapPin, Search } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 import Badge from '../components/common/Badge';
@@ -11,16 +11,25 @@ import { useDebounce } from '../hooks/useDebounce';
 import { formatCurrency, formatDate } from '../utils/formatters';
 
 export default function JobsListPage() {
+  const [urlParams] = useSearchParams();
   const [jobs, setJobs] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => urlParams.get('search') || '');
   const [location, setLocation] = useState('');
   const [jobType, setJobType] = useState('');
   const [skill, setSkill] = useState('');
   const [experience, setExperience] = useState('');
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    const q = urlParams.get('search') || '';
+    if (q !== search) {
+      setSearch(q);
+      setPage(1);
+    }
+  }, [urlParams]);
 
   const debouncedSearch = useDebounce(search, 350);
   const debouncedLocation = useDebounce(location, 350);

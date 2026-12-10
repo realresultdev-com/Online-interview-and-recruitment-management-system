@@ -60,13 +60,13 @@ export default function Sidebar({ open, onClose }) {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-30 bg-slate-900/50 lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pt-20 lg:pt-6 lg:static lg:translate-x-0 transition-transform ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-[#E5E7EB] bg-white pt-28 lg:pt-6 lg:static lg:translate-x-0 transition-transform ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -79,10 +79,10 @@ export default function Sidebar({ open, onClose }) {
                 to={item.to}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-[#F0F6FF] text-[#0056D2]'
+                      : 'text-[#374151] hover:bg-[#F5F7FA] hover:text-[#0056D2]'
                   }`
                 }
               >
