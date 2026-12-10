@@ -66,7 +66,7 @@ export default function Sidebar({ open, onClose }) {
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-[#E5E7EB] bg-white pt-28 lg:pt-6 lg:static lg:translate-x-0 transition-transform ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-[#E5E7EB] bg-white pt-20 lg:pt-6 lg:static lg:translate-x-0 transition-transform ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

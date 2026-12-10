@@ -265,10 +265,6 @@ export default function LandingPage() {
           })}
         </section>
       </main>
-
-      <footer className="border-t border-[#E5E7EB] bg-white py-6 text-center text-xs text-[#6B7280]">
-        Online Interview and Recruitment Management System (OIRMS) • Full-Stack Recruitment Platform
-      </footer>
     </div>
   );
 }

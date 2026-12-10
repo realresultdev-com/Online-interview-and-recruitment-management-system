@@ -1,20 +1,12 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut, Menu, Search, User } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import NotificationBell from './NotificationBell';
 
-const TOP_AUDIENCE_LINKS = [
-  { label: 'For Candidates', to: '/jobs' },
-  { label: 'For Recruiters', to: '/register' },
-  { label: 'For Interviewers', to: '/login' },
-  { label: 'For Enterprises', to: '/reports' },
-];
-
 export default function Navbar({ onMenuToggle }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleLogout = async () => {
@@ -39,29 +31,6 @@ export default function Navbar({ onMenuToggle }) {
 
   return (
     <header className="sticky top-0 z-30 bg-white">
-      {/* Top thin black audience bar matching reference UI */}
-      <div className="bg-[#0F172A] text-white text-xs">
-        <div className="mx-auto flex h-9 max-w-[1280px] items-center gap-6 px-4 sm:px-6 overflow-x-auto">
-          {TOP_AUDIENCE_LINKS.map((item, idx) => {
-            const active =
-              (idx === 0 && (location.pathname === '/' || location.pathname.startsWith('/jobs'))) ||
-              location.pathname === item.to;
-            return (
-              <Link
-                key={item.label}
-                to={item.to}
-                className={`whitespace-nowrap py-2 transition ${
-                  active
-                    ? 'font-semibold text-white border-b-2 border-white'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
 
       {/* Main pure white navigation bar */}
       <div className="border-b border-[#E5E7EB] bg-white">
