@@ -231,7 +231,7 @@ export default function ApplicantKanbanPage() {
                     const appId = e.dataTransfer.getData('text/plain');
                     if (appId) handleStageMove(appId, stage.id);
                   }}
-                  className="min-w-[280px] w-72 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 p-3 space-y-3"
+                  className="min-w-[280px] w-72 shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-3 space-y-3"
                 >
                   <div className="flex items-center justify-between px-1">
                     <h2 className="text-sm font-semibold">{stage.name}</h2>

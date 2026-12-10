@@ -4,16 +4,15 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('oirms_theme');
-    if (saved) return saved === 'dark';
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches || false;
+    const saved = localStorage.getItem('oirms_theme_mode');
+    return saved === 'dark';
   });
 
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) root.classList.add('dark');
     else root.classList.remove('dark');
-    localStorage.setItem('oirms_theme', darkMode ? 'dark' : 'light');
+    localStorage.setItem('oirms_theme_mode', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
   return (
