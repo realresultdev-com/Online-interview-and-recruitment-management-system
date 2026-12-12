@@ -70,7 +70,8 @@ All seeded accounts share the password: `Password@123`
 | **Recruiter 2** | `recruiter2@oirms.dev` | `Password@123` |
 | **Interviewer 1** | `interviewer1@oirms.dev` | `Password@123` |
 | **Interviewer 2** | `interviewer2@oirms.dev` | `Password@123` |
-| **Candidate 1** | `candidate1@oirms.dev` | `Password@123` |
+| **Interviewer 3** | `interviewer3@oirms.dev` | `Password@123` |
+| **Candidates (1–10)** | `candidate1@oirms.dev` through `candidate10@oirms.dev` | `Password@123` |
 
 ---
 

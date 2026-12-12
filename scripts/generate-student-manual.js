@@ -45,9 +45,11 @@ const DATA = {
     'To stop the app later, double-click stop.bat (or run ./stop.sh).',
   ],
   studentLogins: [
-    ['Demo Student / Candidate', 'candidate1@oirms.dev', 'Password@123'],
-    ['More Demo Candidates', 'candidate2@oirms.dev ... candidate10@oirms.dev', 'Password@123'],
-    ['New Student Account', 'Click "Join for Free" on the home page to register with your own email', 'Your choice'],
+    ['Candidate / Student (10 accounts)', 'candidate1@oirms.dev to candidate10@oirms.dev', 'Password@123'],
+    ['Recruiter / HR (2 accounts)', 'recruiter1@oirms.dev, recruiter2@oirms.dev', 'Password@123'],
+    ['Interviewer (3 accounts)', 'interviewer1@oirms.dev, interviewer2@oirms.dev, interviewer3@oirms.dev', 'Password@123'],
+    ['Admin (1 account)', 'admin@oirms.dev', 'Password@123'],
+    ['Register New Student Account', 'Click "Join for Free" on the home page to register with your own email', 'Your choice'],
   ],
   profileSteps: [
     'Sign in and click "Resume & Profile" in the left menu.',
