@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Briefcase, Calendar, FileText, Video } from 'lucide-react';
+import { Award, Briefcase, Calendar, FileText, Mic, Video } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import Badge from '../components/common/Badge';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
@@ -37,9 +37,14 @@ export default function CandidateDashboard() {
             <h1 className="text-2xl font-bold">Candidate Dashboard</h1>
             <p className="text-sm text-slate-500">Track applications, upcoming interviews, and offers.</p>
           </div>
-          <Link to="/jobs" className="btn-primary">
-            <Briefcase className="h-4 w-4" /> Browse Open Jobs
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/candidate/mock-interview" className="btn-secondary">
+              <Mic className="h-4 w-4" /> Practice Mock Interview
+            </Link>
+            <Link to="/jobs" className="btn-primary">
+              <Briefcase className="h-4 w-4" /> Browse Open Jobs
+            </Link>
+          </div>
         </div>
 
         {loading ? (

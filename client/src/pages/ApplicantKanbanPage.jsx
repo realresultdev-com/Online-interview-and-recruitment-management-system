@@ -21,6 +21,8 @@ export default function ApplicantKanbanPage() {
   const [viewMode, setViewMode] = useState('kanban');
   const [search, setSearch] = useState('');
   const [minScore, setMinScore] = useState('');
+  const [minAiScore, setMinAiScore] = useState('');
+  const [sortBy, setSortBy] = useState('match_score');
   const [selectedIds, setSelectedIds] = useState([]);
   const [bulkStageId, setBulkStageId] = useState('');
 
@@ -48,7 +50,8 @@ export default function ApplicantKanbanPage() {
           limit: 100,
           search: search || undefined,
           min_score: minScore || undefined,
-          sortBy: 'match_score',
+          min_ai_score: minAiScore || undefined,
+          sortBy,
           sortOrder: 'DESC',
         }),
       ]);
@@ -63,7 +66,7 @@ export default function ApplicantKanbanPage() {
 
   useEffect(() => {
     loadData();
-  }, [jobId, search, minScore]);
+  }, [jobId, search, minScore, minAiScore, sortBy]);
 
   const handleStageMove = async (applicationId, stageId) => {
     try {
@@ -193,6 +196,25 @@ export default function ApplicantKanbanPage() {
               placeholder="Min match %"
               className="input-field w-32"
             />
+            <input
+              type="number"
+              min="0"
+              max="100"
+              value={minAiScore}
+              onChange={(e) => setMinAiScore(e.target.value)}
+              placeholder="Min AI score"
+              className="input-field w-32"
+            />
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort applicants"
+              className="input-field w-44"
+            >
+              <option value="match_score">Sort: Resume Match</option>
+              <option value="ai_interview_score">Sort: AI Interview Score</option>
+              <option value="applied_at">Sort: Applied Date</option>
+            </select>
           </div>
 
           {selectedIds.length > 0 && (
@@ -253,17 +275,24 @@ export default function ApplicantKanbanPage() {
                             </p>
                             <p className="text-xs text-slate-500 truncate">{app.candidate?.email}</p>
                           </div>
-                          <Badge
-                            variant={
-                              Number(app.match_score) >= 80
-                                ? 'green'
-                                : Number(app.match_score) >= 60
-                                ? 'blue'
-                                : 'amber'
-                            }
-                          >
-                            {app.match_score}%
-                          </Badge>
+                          <div className="flex flex-col items-end gap-1 shrink-0">
+                            <Badge
+                              variant={
+                                Number(app.match_score) >= 80
+                                  ? 'green'
+                                  : Number(app.match_score) >= 60
+                                  ? 'blue'
+                                  : 'amber'
+                              }
+                            >
+                              Match {app.match_score}%
+                            </Badge>
+                            {app.ai_interview_score !== null && app.ai_interview_score !== undefined && (
+                              <Badge variant={Number(app.ai_interview_score) >= 70 ? 'green' : 'blue'}>
+                                AI {app.ai_interview_score}/100
+                              </Badge>
+                            )}
+                          </div>
                         </div>
 
                         {app.tags?.length > 0 && (
@@ -327,6 +356,7 @@ export default function ApplicantKanbanPage() {
                   </th>
                   <th className="p-3">Candidate</th>
                   <th className="p-3">Match</th>
+                  <th className="p-3">AI Score</th>
                   <th className="p-3">Stage</th>
                   <th className="p-3">Quiz</th>
                   <th className="p-3 text-right">Actions</th>
@@ -354,6 +384,15 @@ export default function ApplicantKanbanPage() {
                     </td>
                     <td className="p-3">
                       <Badge variant="blue">{app.match_score}%</Badge>
+                    </td>
+                    <td className="p-3">
+                      {app.ai_interview_score !== null && app.ai_interview_score !== undefined ? (
+                        <Badge variant={Number(app.ai_interview_score) >= 70 ? 'green' : 'amber'}>
+                          {app.ai_interview_score}/100
+                        </Badge>
+                      ) : (
+                        <span className="text-xs text-slate-400">Pending</span>
+                      )}
                     </td>
                     <td className="p-3">
                       <select
@@ -421,6 +460,36 @@ export default function ApplicantKanbanPage() {
                 </p>
               )}
             </div>
+
+            {detailApp.aiInterview && detailApp.aiInterview.status === 'completed' && (
+              <div className="rounded-lg border border-[#BFDBFE] bg-[#F8FAFF] p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-bold text-sm text-[#0056D2]">
+                    AI Screening Score: {detailApp.aiInterview.overall_score} / 100
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to={`/ai-interview/${detailApp.aiInterview.id}`}
+                      className="text-xs font-semibold text-[#0056D2] hover:underline"
+                    >
+                      View Full Transcript
+                    </Link>
+                    <Link
+                      to={`/interviews/schedule?applicationId=${detailApp.id}`}
+                      className="btn-primary py-1 px-3 text-xs"
+                    >
+                      <Calendar className="h-3.5 w-3.5" /> Schedule Interview
+                    </Link>
+                  </div>
+                </div>
+                <p className="text-xs text-[#374151]">{detailApp.aiInterview.summary}</p>
+                <div className="flex flex-wrap gap-4 text-xs text-[#4B5563]">
+                  <span>Technical: {detailApp.aiInterview.technical_score}%</span>
+                  <span>Communication: {detailApp.aiInterview.communication_score}%</span>
+                  <span>Depth: {detailApp.aiInterview.confidence_score}%</span>
+                </div>
+              </div>
+            )}
 
             {detailApp.interviews?.length > 0 && (
               <div className="space-y-2">

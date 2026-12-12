@@ -61,6 +61,10 @@ const env = {
     apiKey: process.env.JUDGE0_API_KEY || '',
     apiHost: process.env.JUDGE0_API_HOST || '',
   },
+  ai: {
+    geminiApiKey: process.env.GEMINI_API_KEY || '',
+    openaiApiKey: process.env.OPENAI_API_KEY || '',
+  },
 };
 
 module.exports = env;

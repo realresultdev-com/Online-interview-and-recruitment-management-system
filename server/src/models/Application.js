@@ -33,6 +33,14 @@ module.exports = (sequelize) => {
         type: DataTypes.DECIMAL(5, 2),
         defaultValue: 0,
       },
+      ai_interview_score: {
+        type: DataTypes.DECIMAL(5, 2),
+        allowNull: true,
+      },
+      ai_interview_id: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
       match_breakdown: {
         type: DataTypes.JSON,
         allowNull: true,

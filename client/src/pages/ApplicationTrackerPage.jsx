@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Award, ClipboardCheck, Clock } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Award, ClipboardCheck, Clock, Mic } from 'lucide-react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import Badge from '../components/common/Badge';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import { applicationService } from '../services/applicationService';
+import { aiInterviewService } from '../services/aiInterviewService';
+import { useToast } from '../hooks/useToast';
 import { formatDate, formatDateTime } from '../utils/formatters';
 
 export default function ApplicationTrackerPage() {
+  const navigate = useNavigate();
+  const toast = useToast();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -18,6 +22,18 @@ export default function ApplicationTrackerPage() {
       .then((res) => setApplications(res.items || []))
       .finally(() => setLoading(false));
   }, []);
+
+  const handleStartScreening = async (applicationId) => {
+    try {
+      const session = await aiInterviewService.start({
+        mode: 'screening',
+        application_id: applicationId,
+      });
+      navigate(`/ai-interview/${session.id}`);
+    } catch (err) {
+      toast.error(err, 'Could not start AI screening');
+    }
+  };
 
   return (
     <DashboardLayout>
@@ -73,8 +89,25 @@ export default function ApplicationTrackerPage() {
                     </div>
                   </div>
 
-                  {/* Pre-screen Assessment or Offer CTA */}
-                  <div className="flex flex-wrap gap-3">
+                  {/* Pre-screen Assessment, AI Screening, or Offer CTA */}
+                  <div className="flex flex-wrap items-center gap-3">
+                    {!app.aiInterview || app.aiInterview.status !== 'completed' ? (
+                      <button
+                        type="button"
+                        onClick={() => handleStartScreening(app.id)}
+                        className="btn-primary py-1.5 px-3 text-xs"
+                      >
+                        <Mic className="h-4 w-4" />{' '}
+                        {app.aiInterview ? 'Resume AI Screening Interview' : 'Start 1st Round AI Screening'}
+                      </button>
+                    ) : (
+                      <Link
+                        to={`/ai-interview/${app.aiInterview.id}`}
+                        className="btn-secondary py-1.5 px-3 text-xs"
+                      >
+                        AI Screening Score: {app.ai_interview_score}/100 — View Report
+                      </Link>
+                    )}
                     {jobTest && !attempt && (
                       <Link
                         to={`/tests/${jobTest.id}/attempt/${app.id}`}

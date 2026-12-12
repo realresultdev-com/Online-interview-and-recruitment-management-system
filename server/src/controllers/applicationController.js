@@ -24,6 +24,7 @@ const {
   TestAttempt,
   Test,
   Offer,
+  AiInterview,
 } = require('../models');
 
 const applyToJob = asyncHandler(async (req, res) => {
@@ -167,6 +168,11 @@ const getMyApplications = asyncHandler(async (req, res) => {
       },
       { model: Offer, as: 'offer', attributes: ['id', 'status', 'role_title', 'salary_amount', 'salary_currency'] },
       { model: TestAttempt, as: 'testAttempts', attributes: ['id', 'test_id', 'percentage', 'passed', 'status'] },
+      {
+        model: AiInterview,
+        as: 'aiInterview',
+        attributes: ['id', 'status', 'overall_score', 'technical_score', 'communication_score', 'confidence_score', 'summary'],
+      },
     ],
   });
 
@@ -184,7 +190,7 @@ const getJobApplications = asyncHandler(async (req, res) => {
 
   const { page, limit, offset, sortBy, sortOrder } = parsePagination(req.query, {
     defaultLimit: 50,
-    allowedSortFields: ['match_score', 'applied_at', 'created_at'],
+    allowedSortFields: ['match_score', 'ai_interview_score', 'applied_at', 'created_at'],
   });
 
   const where = { job_id: job.id };
@@ -192,6 +198,9 @@ const getJobApplications = asyncHandler(async (req, res) => {
   if (req.query.status) where.status = req.query.status;
   if (req.query.min_score) {
     where.match_score = { [Op.gte]: Number(req.query.min_score) };
+  }
+  if (req.query.min_ai_score) {
+    where.ai_interview_score = { [Op.gte]: Number(req.query.min_ai_score) };
   }
 
   const candidateWhere = {};
@@ -228,6 +237,11 @@ const getJobApplications = asyncHandler(async (req, res) => {
       { model: PipelineStage, as: 'currentStage' },
       { model: TestAttempt, as: 'testAttempts', attributes: ['id', 'score', 'max_score', 'percentage', 'passed', 'tab_switch_count'] },
       { model: Offer, as: 'offer', attributes: ['id', 'status'] },
+      {
+        model: AiInterview,
+        as: 'aiInterview',
+        attributes: ['id', 'status', 'overall_score', 'technical_score', 'communication_score', 'confidence_score', 'summary'],
+      },
     ],
   });
 
@@ -271,6 +285,7 @@ const getApplicationById = asyncHandler(async (req, res) => {
       },
       { model: TestAttempt, as: 'testAttempts' },
       { model: Offer, as: 'offer' },
+      { model: AiInterview, as: 'aiInterview' },
     ],
   });
 
@@ -438,6 +453,7 @@ const exportApplicationsCsv = asyncHandler(async (req, res) => {
     { label: 'Stage', accessor: (r) => r.currentStage?.name || '' },
     { label: 'Status', accessor: 'status' },
     { label: 'Match Score (%)', accessor: 'match_score' },
+    { label: 'AI Interview Score (%)', accessor: (r) => r.ai_interview_score ?? '' },
     { label: 'Applied At', accessor: (r) => new Date(r.applied_at).toISOString() },
   ]);
 

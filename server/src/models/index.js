@@ -45,6 +45,7 @@ const TestAttempt = require('./TestAttempt')(sequelize);
 const Offer = require('./Offer')(sequelize);
 const Notification = require('./Notification')(sequelize);
 const AuditLog = require('./AuditLog')(sequelize);
+const AiInterview = require('./AiInterview')(sequelize);
 
 // Associations
 Role.hasMany(User, { foreignKey: 'role_id', as: 'users' });
@@ -250,6 +251,13 @@ Notification.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 User.hasMany(AuditLog, { foreignKey: 'user_id', as: 'auditLogs' });
 AuditLog.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
+User.hasMany(AiInterview, { foreignKey: 'user_id', as: 'aiInterviews', onDelete: 'CASCADE' });
+AiInterview.belongsTo(User, { foreignKey: 'user_id', as: 'candidate' });
+Application.hasOne(AiInterview, { foreignKey: 'application_id', as: 'aiInterview', onDelete: 'CASCADE' });
+AiInterview.belongsTo(Application, { foreignKey: 'application_id', as: 'application' });
+Job.hasMany(AiInterview, { foreignKey: 'job_id', as: 'aiInterviews', onDelete: 'SET NULL' });
+AiInterview.belongsTo(Job, { foreignKey: 'job_id', as: 'job' });
+
 module.exports = {
   sequelize,
   Sequelize,
@@ -279,4 +287,5 @@ module.exports = {
   Offer,
   Notification,
   AuditLog,
+  AiInterview,
 };

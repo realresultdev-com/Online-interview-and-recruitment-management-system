@@ -8,6 +8,7 @@ import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import Modal from '../components/common/Modal';
 import { jobService } from '../services/jobService';
 import { applicationService } from '../services/applicationService';
+import { aiInterviewService } from '../services/aiInterviewService';
 import { candidateService } from '../services/candidateService';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
@@ -123,9 +124,29 @@ export default function JobDetailPage() {
               <div className="shrink-0">
                 {user?.role === 'candidate' ? (
                   job.hasApplied ? (
-                    <Link to="/candidate/applications" className="btn-secondary text-emerald-600 border-emerald-300">
-                      <CheckCircle2 className="h-4 w-4" /> Applied — Track Status
-                    </Link>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const session = await aiInterviewService.start({
+                              mode: 'screening',
+                              application_id: job.userApplicationId,
+                            });
+                            navigate(`/ai-interview/${session.id}`);
+                          } catch (err) {
+                            toast.error(err, 'Opening application tracker');
+                            navigate('/candidate/applications');
+                          }
+                        }}
+                        className="btn-primary"
+                      >
+                        Start AI Screening Interview
+                      </button>
+                      <Link to="/candidate/applications" className="btn-secondary">
+                        <CheckCircle2 className="h-4 w-4" /> Track Status
+                      </Link>
+                    </div>
                   ) : (
                     <Button onClick={openApplyModal}>Apply Now</Button>
                   )

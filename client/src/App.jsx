@@ -18,6 +18,8 @@ import CandidateDashboard from './pages/CandidateDashboard';
 import CandidateProfilePage from './pages/CandidateProfilePage';
 import ApplicationTrackerPage from './pages/ApplicationTrackerPage';
 import TakeTestPage from './pages/TakeTestPage';
+import MockInterviewPage from './pages/MockInterviewPage';
+import AiInterviewSessionPage from './pages/AiInterviewSessionPage';
 
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import CompanyProfilePage from './pages/CompanyProfilePage';
@@ -85,6 +87,22 @@ export default function App() {
                 element={
                   <ProtectedRoute roles={['candidate']}>
                     <TakeTestPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/candidate/mock-interview"
+                element={
+                  <ProtectedRoute roles={['candidate']}>
+                    <MockInterviewPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/ai-interview/:id"
+                element={
+                  <ProtectedRoute>
+                    <AiInterviewSessionPage />
                   </ProtectedRoute>
                 }
               />
